@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>520 · 灰獠与白</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2c2c2c 0%, #4a3f3f 50%, #2c2c2c 100%);
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* 主卡片 - 灰白主题 */
+        .card {
+            background: rgba(255, 248, 240, 0.97);
+            border-radius: 48px;
+            max-width: 600px;
+            width: 100%;
+            padding: 30px 28px 45px;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255,215,180,0.6);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        /* 双心动画 */
+        .double-heart {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        .heart {
+            font-size: 60px;
+            animation: floatHeart 1.8s infinite ease;
+            display: inline-block;
+        }
+        .heart.left {
+            animation-delay: 0s;
+            color: #b87373;
+        }
+        .heart.right {
+            animation-delay: 0.3s;
+            color: #9e5a5a;
+        }
+        @keyframes floatHeart {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-12px) scale(1.1); text-shadow: 0 0 12px #ff8c8c; }
+            100% { transform: translateY(0px) scale(1); }
+        }
+
+        /* 名字标志 */
+        .name-badge {
+            background: #e8ddd0;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #3e2a2a;
+            margin-bottom: 20px;
+            box-shadow: inset 0 -1px 0 #fff9, 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .name-badge span {
+            color: #b14949;
+            font-size: 26px;
+            margin: 0 6px;
+        }
+
+        .greeting {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(120deg, #8b5a2b, #c06c6c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        /* 情书区域 */
+        .letter {
+            background: #fffaf5;
+            border-radius: 40px;
+            padding: 28px 24px;
+            margin: 20px 0;
+            text-align: left;
+            border: 1px solid #ffe0cc;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.05);
+        }
+        .letter p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 18px 0;
+            color: #2d2a24;
+        }
+        .letter .quote {
+            font-style: italic;
+            border-left: 4px solid #e0a878;
+            padding-left: 18px;
+            color: #965a3e;
+        }
+        .signature {
+            text-align: right;
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #b1624b;
+        }
+
+        /* 合照占位 */
+        .photo-moment {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .photo-icon {
+            width: 80px;
+            height: 80px;
+            background: #f3e7dd;
+            border-radius: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            transition: 0.2s;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        .photo-icon:hover {
+            transform: scale(1.05);
+            background: #ffe0ce;
+        }
+
+        /* 计时器 */
+        .timer-box {
+            background: #2f2a24;
+            border-radius: 60px;
+            padding: 16px 12px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: #ffefdf;
+        }
+        .timer-item {
+            background: #1e1915;
+            flex: 1;
+            border-radius: 48px;
+            padding: 10px 0;
+            text-align: center;
+        }
+        .timer-num {
+            font-size: 28px;
+            font-weight: bold;
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+        .timer-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        button {
+            background: #c27e5c;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 48px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 0 #6b3e2a;
+        }
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #6b3e2a;
+        }
+        footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #a3826a;
+        }
+        @media (max-width: 500px) {
+            .card { padding: 22px 18px 35px; }
+            .greeting { font-size: 26px; }
+            .letter p { font-size: 15px; }
+            .timer-num { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <!-- 两颗跳动的心 -->
+    <div class="double-heart">
+        <div class="heart left">❤️</div>
+        <div class="heart right">❤️</div>
+    </div>
+
+    <!-- 名字徽章 -->
+    <div class="name-badge">
+        🐺 灰獠 <span>✦</span> 白 🕊️
+    </div>
+
+    <div class="greeting">
+        520 · 我们的故事
+    </div>
+
+    <div class="letter">
+        <p>亲爱的<strong>白</strong>：</p>
+        <p>从2026年5月5日那天起，我的世界就多了一束干净的光。你叫白，简单两个字，却让我灰色的生活里，处处都是温柔的对白。</p>
+        <p class="quote">“灰獠的獠牙只用来保护你，白的明亮用来照亮我。”<br> —— 这是我们之间不需要对别人解释的默契。</p>
+        <p>你喜欢安静，我就陪你听风看日落；你喜欢大笑，我就愿意做那个让你笑的人。无论是街角的奶茶店，还是深夜的电话粥，所有平凡都因为是你而变得耀眼。</p>
+        <p>第一个520，我想告诉你：<br> 🕯️ 往后每一个5月20日，我都在。 <br> 🕯️ 你的名字永远写在我心跳的节奏里。</p>
+        <div class="signature">
+            —— 永远爱你的 灰獠
+        </div>
+    </div>
+
+    <!-- 照片墙 (可以更换为真实照片) -->
+    <div class="photo-moment">
+        <div class="photo-icon">📸</div>
+        <div class="photo-icon">☕</div>
+        <div class="photo-icon">🎮</div>
+        <div class="photo-icon">🌃</div>
+    </div>
+
+    <!-- 在一起计时器（起始：2026年5月5日） -->
+    <div class="timer-box">
+        <div class="timer-item"><div class="timer-num" id="days">0</div><div class="timer-label">天</div></div>
+        <div class="timer-item"><div class="timer-num" id="hours">0</div><div class="timer-label">小时</div></div>
+        <div class="timer-item"><div class="timer-num" id="minutes">0</div><div class="timer-label">分钟</div></div>
+        <div class="timer-item"><div class="timer-num" id="seconds">0</div><div class="timer-label">秒</div></div>
+    </div>
+
+    <button id="surpriseBtn">🤍 点击收下我的心意 🤍</button>
+    <footer>❤️ 灰獠 ✨ 白 · 专属纪念页 ❤️</footer>
+</div>
+
+<script>
+    // 设置在一起的时间：2026年5月5日 00:00:00
+    const startDate = new Date(2026, 4, 5, 0, 0, 0); // 注意月份从0开始，4代表5月
+
+    function updateTimer() {
+        const now = new Date();
+        const diff = now - startDate; // 毫秒差
+        
+        if (diff <= 0) {
+            // 如果还没到2026-5-5（比如测试时），显示0天
+            document.getElementById('days').innerText = '0';
+            document.getElementById('hours').innerText = '0';
+            document.getElementById('minutes').innerText = '0';
+            document.getElementById('seconds').innerText = '0';
+            return;
+        }
+        
+        const secondsTotal = Math.floor(diff / 1000);
+        const days = Math.floor(secondsTotal / 86400);
+        const hours = Math.floor((secondsTotal % 86400) / 3600);
+        const minutes = Math.floor((secondsTotal % 3600) / 60);
+        const seconds = secondsTotal % 60;
+        
+        document.getElementById('days').innerText = days;
+        document.getElementById('hours').innerText = hours;
+        document.getElementById('minutes').innerText = minutes;
+        document.getElementById('seconds').innerText = seconds;
+    }
+    
+    // 每秒更新
+    updateTimer();
+    setInterval(updateTimer, 1000);
+    
+    // 惊喜按钮
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    surpriseBtn.addEventListener('click', () => {
+        // 创建一个浪漫的全屏飘心效果
+        const heartContainer = document.createElement('div');
+        heartContainer.style.position = 'fixed';
+        heartContainer.style.top = '0';
+        heartContainer.style.left = '0';
+        heartContainer.style.width = '100%';
+        heartContainer.style.height = '100%';
+        heartContainer.style.pointerEvents = 'none';
+        heartContainer.style.zIndex = '9999';
+        document.body.appendChild(heartContainer);
+        
+        for(let i = 0; i < 40; i++) {
+            const heart = document.createElement('div');
+            heart.innerHTML = ['❤️','🧡','💛','💚','💙','💜','🖤','🤍'][Math.floor(Math.random()*8)];
+            heart.style.position = 'absolute';
+            heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '100%';
+            heart.style.opacity = '0.9';
+            heart.style.animation = `floatUp ${2 + Math.random() * 2}s linear forwards`;
+            heartContainer.appendChild(heart);
+            
+            // 随机延迟
+            heart.style.animationDelay = Math.random() * 0.5 + 's';
+        }
+        
+        // 添加动画样式
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // 4秒后移除心雨容器
+        setTimeout(() => {
+            heartContainer.remove();
+            style.remove();
+        }, 4000);
+        
+        // 也可以弹出一个可爱对话框
+        alert('🤍 白，你永远是我的光 🤍\n—— 灰獠');
+    });
+</script>
+</body>
+</html>
